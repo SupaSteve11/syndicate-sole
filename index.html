@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syndicate Sole — Affordable Reps. Real Heat.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000000;
+            --bg: #0a0a0a;
+            --bg2: #111;
+            --surface: #151515;
+            --blue: #1a6fd4;
+            --blue-dim: rgba(26,111,212,0.1);
+            --blue-glow: rgba(26,111,212,0.3);
+            --gold: #f0b800;
+            --gold-dim: rgba(240,184,0,0.1);
+            --gold-glow: rgba(240,184,0,0.25);
+            --white: #ffffff;
+            --gray: #777;
+            --gray-dark: #444;
+            --border: #1e1e1e;
+            --border2: #2a2a2a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Barlow Condensed', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1250px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ======================== TICKER ======================== */
+        .ticker {
+            background: var(--gold);
+            padding: 0.5rem 0;
+            overflow: hidden;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 3rem;
+            animation: tickerScroll 20s linear infinite;
+            width: max-content;
+        }
+
+        .ticker-track span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--black);
+            white-space: nowrap;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ======================== NAV ======================== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+        }
+
+        .nav-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-badge-top {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.5rem;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+        }
+
+        .logo-badge-bot {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.45rem;
+            letter-spacing: 1px;
+            color: var(--blue);
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+        }
+
+        .logo-text span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-cta {
+            padding: 0.55rem 1.4rem;
+            background: var(--blue);
+            color: var(--white) !important;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--black) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-toggle span { width: 22px; height: 1.5px; background: var(--white); }
+
+        /* ======================== HERO ======================== */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--blue-glow), transparent 70%);
+            top: -20%;
+            left: -10%;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--gold-glow), transparent 70%);
+            bottom: -20%;
+            right: -10%;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid var(--gold-dim);
+            background: var(--gold-dim);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 .blue { color: var(--blue); }
+        .hero h1 .gold { color: var(--gold); }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2.2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-blue:hover {
+            background: #2080e8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--blue-glow);
+        }
+
+        .btn-gold-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-gold-outline:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* ======================== SECTION ======================== */
+        .section { padding: 5rem 0; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: 3px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* ======================== SHOE GRID ======================== */
+        .shoe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .shoe-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .shoe-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(26,111,212,0.15);
+        }
+
+        .shoe-img {
+            height: 240px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 1rem;
+        }
+
+        .shoe-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s;
+        }
+
+        .shoe-card:hover .shoe-img img {
+            transform: scale(1.08);
+        }
+
+        .shoe-info {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+
+        .shoe-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .shoe-sizes {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .shoe-sizes span {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .shoe-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .shoe-btn {
+            display: block;
+            width: 100%;
+            padding: 0.7rem;
+            background: var(--blue-dim);
+            border: 1px solid rgba(26,111,212,0.2);
+            color: var(--blue);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: 2px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .shoe-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+            border-color: var(--blue);
+        }
+
+        /* ======================== SIZING ======================== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .info-card p, .info-card li {
+            font-size: 0.88rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .info-card li::before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+        }
+
+        /* ======================== FOOTER ======================== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .footer-tagline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline span { color: var(--gold); }
+
+        .footer-ig {
+            font-size: 0.88rem;
+            color: var(--blue);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .footer-ig:hover { color: var(--gold); }
+
+        .footer-dm-btn {
+            display: inline-block;
+            padding: 0.7rem 2rem;
+            background: var(--gold);
+            color: var(--black);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            margin-bottom: 2rem;
+        }
+
+        .footer-dm-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .footer-copy {
+            font-size: 0.7rem;
+            color: var(--gray-dark);
+            letter-spacing: 1px;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ======================== ANIMATIONS ======================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ======================== RESPONSIVE ======================== */
+        @media (max-width: 900px) {
+            .shoe-grid { grid-template-columns: repeat(2, 1fr); }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .shoe-grid { grid-template-columns: 1fr; }
+            .hero { padding: 4rem 0; min-height: auto; }
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 3rem 0; }
+            .hero-btns { flex-direction: column; align-items: stretch; }
+            .hero-btns .btn { justify-content: center; text-align: center; }
+            .shoe-img { height: 200px; }
+            .info-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>YES, WE'RE NEW</span><span>&middot;</span>
+            <span>SNEAKER REPS</span><span>&middot;</span>
+            <span>AFFORDABLE</span><span>&middot;</span>
+            <span>DM FOR INQUIRIES</span><span>&middot;</span>
+            <span>YES, WE'RE NEW</span><span>&middot;</span>
+            <span>SNEAKER REPS</span><span>&middot;</span>
+            <span>AFFORDABLE</span><span>&middot;</span>
+            <span>DM FOR INQUIRIES</span><span>&middot;</span>
+            <span>YES, WE'RE NEW</span><span>&middot;</span>
+            <span>SNEAKER REPS</span><span>&middot;</span>
+            <span>AFFORDABLE</span><span>&middot;</span>
+            <span>DM FOR INQUIRIES</span><span>&middot;</span>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <div class="logo-badge">
+                    <span class="logo-badge-top">SS</span>
+                    <span class="logo-badge-bot">EST.</span>
+                </div>
+                <div class="logo-text">SYNDICATE <span>SOLE</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#sizing">Sizing</a></li>
+                <li><a href="#policy">Policy</a></li>
+                <li><a href="https://instagram.com/syndicatesole_" target="_blank" class="nav-cta">DM TO ORDER</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">@SYNDICATESOLE_</div>
+                <h1>WE'RE <span class="gold">NEW.</span><br>BUT THE <span class="blue">HEAT</span> IS REAL.</h1>
+                <p class="hero-sub">Affordable Sneaker Reps &middot; DM to Order &middot; Fast & Reliable</p>
+                <div class="hero-btns">
+                    <a href="#shop" class="btn btn-blue">SHOP NOW</a>
+                    <a href="https://instagram.com/syndicatesole_" target="_blank" class="btn btn-gold-outline">DM US ON INSTAGRAM</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="shop">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">THE COLLECTION</div>
+                <h2>AVAILABLE NOW</h2>
+                <p>DM @syndicatesole_ on Instagram to order. Prices updated regularly.</p>
+            </div>
+            <div class="shoe-grid">
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_air-jordan-11-cap-and-gown.png" alt="Jordan 11 Cap and Gown"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 11 Retro Cap and Gown</div>
+                        <div class="shoe-sizes">Sizes: <span>M10, 9.5</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_air-jordan-4-black-cat-2020.png" alt="Jordan 4 Black Cat"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 4 Retro Black Cat</div>
+                        <div class="shoe-sizes">Sizes: <span>M11.5, 9.5, 9</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://sneakerbardetroit.com/wp-content/uploads/2016/02/nike-air-jordan-4-cement-retro-2016-3.jpg" alt="Jordan 4 White Cement"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 4 Retro White Cement</div>
+                        <div class="shoe-sizes">Sizes: <span>M11, 10.5</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_nigel-sylvester-x-air-jordan-4-brick-by-brick.png" alt="AJ4 Nigel Sylvester"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Air Jordan 4 Nigel Sylvester Brick by Brick</div>
+                        <div class="shoe-sizes">Sizes: <span>M9.5, 9</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://sneakerbardetroit.com/wp-content/uploads/2024/08/Travis-Scott-Air-Jordan-1-Low-OG-Medium-Olive-Release-Date.jpg" alt="Travis Scott AJ1 Low Olive"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Travis Scott x Air Jordan 1 Low OG "Olive"</div>
+                        <div class="shoe-sizes">Sizes: <span>M8, 9.5, 10, 11</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_undefeated-x-air-jordan-4-og.png" alt="Undefeated AJ4 Olive"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Undefeated x Air Jordan 4 OG SP "Olive"</div>
+                        <div class="shoe-sizes">Sizes: <span>M9, 9.5</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_off-white-x-air-jordan-4-wmns-sail.png" alt="Off-White AJ4 Sail"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Off-White x Air Jordan 4 "Sail"</div>
+                        <div class="shoe-sizes">Sizes: <span>TBD</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_travis-scott-x-air-jordan-1-low-dark-mocha.jpg" alt="AJ1 Low Travis Scott Mocha"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 1 Retro Low OG SP Travis Scott Mocha</div>
+                        <div class="shoe-sizes">Sizes: <span>M11</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_travis-scott-x-air-jordan-1-low-og-sail-shy-pink.png" alt="Travis Scott AJ1 Low Pink"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Travis Scott x Air Jordan 1 Low OG "Pink"</div>
+                        <div class="shoe-sizes">Sizes: <span>M11, 10</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_travis-scott-x-air-jordan-1-low-og-medium-olive.png" alt="AJ1 Low Travis Scott Olive"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 1 Retro Low OG SP Travis Scott Olive</div>
+                        <div class="shoe-sizes">Sizes: <span>M10, 10.5, 12.5</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_travis-scott-x-air-jordan-1-low-og-black-phantom.png" alt="Travis Scott AJ1 Low Black Phantom"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Travis Scott x Air Jordan 1 Low OG "Black Phantom"</div>
+                        <div class="shoe-sizes">Sizes: <span>M9, 12</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_travis-scott-x-fragment-x-air-jordan-1-low-og.png" alt="Fragment x Travis Scott AJ1 Low"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 1 Low OG SP Fragment x Travis Scott</div>
+                        <div class="shoe-sizes">Sizes: <span>M10, 11</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_travis-scott-x-fragment-air-jordan-1-low-sail-military-blue.png" alt="Fragment x Travis Scott Military Blue"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 1 Low OG SP Fragment x Travis Scott Sail Military Blue</div>
+                        <div class="shoe-sizes">Sizes: <span>M8, 10, 11</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_air-jordan-11-gamma-blue.png" alt="AJ11 Gamma Blue"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Air Jordan 11 Retro "Gamma Blue"</div>
+                        <div class="shoe-sizes">Sizes: <span>M11.5</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+                <div class="shoe-card reveal">
+                    <div class="shoe-img"><img src="https://2app.kicksonfire.com/kofapp/upload/events_master_images/ipad_fragment-x-union-x-air-jordan-1-high-og-black-white.png" alt="Fragment x Union AJ1 High"></div>
+                    <div class="shoe-info">
+                        <div class="shoe-name">Jordan 1 High OG SP Fragment x Union LA Sport Royal</div>
+                        <div class="shoe-sizes">Sizes: <span>M10.5</span></div>
+                        <div class="shoe-price">N/A</div>
+                        <a href="https://instagram.com/syndicatesole_" target="_blank" class="shoe-btn">DM TO ORDER</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SIZING & POLICY -->
+    <section class="section" id="sizing">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">INFO</div>
+                <h2>SIZING & POLICY</h2>
+            </div>
+            <div class="info-grid" id="policy">
+                <div class="info-card reveal">
+                    <h3>SIZING GUIDE</h3>
+                    <ul>
+                        <li>All sizes listed are Men's US unless noted</li>
+                        <li>Reps tend to run TTS (true to size)</li>
+                        <li>Jordan 1s: TTS or half size up for wide feet</li>
+                        <li>Jordan 4s: TTS — snug toe box</li>
+                        <li>Jordan 11s: TTS or half size down</li>
+                        <li>DM us if you're unsure — we'll help you out</li>
+                    </ul>
+                </div>
+                <div class="info-card reveal">
+                    <h3>ORDER POLICY</h3>
+                    <ul>
+                        <li>All orders placed via Instagram DM</li>
+                        <li>Payment: PayPal, Zelle, CashApp</li>
+                        <li>Shipping: 10–18 business days (international)</li>
+                        <li>QC photos sent before shipping</li>
+                        <li>No returns — all sales final</li>
+                        <li>Tracking number provided on every order</li>
+                        <li>Issues? DM us — we make it right</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-badge">
+                        <span class="logo-badge-top" style="font-size:0.6rem;">SS</span>
+                        <span class="logo-badge-bot" style="font-size:0.5rem;">EST.</span>
+                    </div>
+                    <div class="logo-text" style="font-size:1.6rem;">SYNDICATE <span>SOLE</span></div>
+                </div>
+                <div class="footer-tagline">AFFORDABLE REPS. <span>REAL HEAT.</span></div>
+                <a href="https://instagram.com/syndicatesole_" target="_blank" class="footer-ig">@syndicatesole_</a>
+                <a href="https://instagram.com/syndicatesole_" target="_blank" class="footer-dm-btn">DM FOR INQUIRIES</a>
+                <div class="footer-copy">&copy; 2026 SYNDICATE SOLE. ALL RIGHTS RESERVED.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.getElementById("mobile-toggle").addEventListener("click", function() {
+            var links = document.querySelector(".nav-links");
+            if (links.style.display === "flex") {
+                links.style.display = "none";
+            } else {
+                links.style.display = "flex";
+                links.style.flexDirection = "column";
+                links.style.position = "absolute";
+                links.style.top = "100%";
+                links.style.left = "0";
+                links.style.right = "0";
+                links.style.background = "rgba(10,10,10,0.98)";
+                links.style.padding = "1.5rem 2rem";
+                links.style.gap = "1rem";
+                links.style.borderBottom = "1px solid #1e1e1e";
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+            a.addEventListener("click", function(e) {
+                e.preventDefault();
+                var t = document.querySelector(this.getAttribute("href"));
+                if (t) window.scrollTo({ top: t.offsetTop - 60, behavior: "smooth" });
+            });
+        });
+
+        // Scroll reveal
+        var reveals = document.querySelectorAll(".reveal");
+        var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) e.target.classList.add("visible");
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(function(el) { obs.observe(el); });
+    </script>
+</body>
+</html>
